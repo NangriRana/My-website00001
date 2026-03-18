@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Educational Hub</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  transition: 0.3s;
+}
+
+header {
+  background: #0d1b2a;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
+nav {
+  background: #1b263b;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  padding: 14px 20px;
+  text-decoration: none;
+}
+
+nav a:hover {
+  background: #415a77;
+}
+
+.container {
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.search-box {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+}
+
+.quiz-btn {
+  display: block;
+  margin: 8px 0;
+  padding: 10px;
+  border: none;
+  background: #0d1b2a;
+  color: white;
+  cursor: pointer;
+}
+
+/* DARK MODE */
+.dark {
+  background: #121212;
+  color: white;
+}
+
+.dark .card {
+  background: #1e1e1e;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Educational Hub</h1>
+  <p>Learn • Practice • Grow</p>
+  <button onclick="toggleDark()">🌙 Toggle Dark Mode</button>
+</header>
+
+<nav>
+  <a href="#" onclick="show('home')">Home</a>
+  <a href="#" onclick="show('history')">History</a>
+  <a href="#" onclick="show('language')">Language</a>
+  <a href="#" onclick="show('quiz')">Quiz</a>
+</nav>
+
+<div class="container">
+
+  <!-- SEARCH -->
+  <input type="text" class="search-box" placeholder="Search..." onkeyup="searchContent(this.value)">
+
+  <!-- HOME -->
+  <div id="home" class="section">
+    <div class="card">Welcome to your educational website.</div>
+  </div>
+
+  <!-- HISTORY -->
+  <div id="history" class="section" style="display:none;">
+    <div class="card">Maurya Empire - Founded by Chandragupta Maurya</div>
+    <div class="card">Gupta Empire - Golden Age of India</div>
+  </div>
+
+  <!-- LANGUAGE -->
+  <div id="language" class="section" style="display:none;">
+    <div class="card">गिदौल = Earthworm</div>
+    <div class="card">गण्याॅल = Snail</div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="section" style="display:none;">
+    <div class="card">
+      <p>Who founded the Maurya Empire?</p>
+      <button class="quiz-btn" onclick="answer('a')">Ashoka</button>
+      <button class="quiz-btn" onclick="answer('b')">Chandragupta Maurya</button>
+      <button class="quiz-btn" onclick="answer('c')">Bindusara</button>
+      <p id="result"></p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function show(section) {
+  document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+  document.getElementById(section).style.display = 'block';
+}
+
+function answer(ans) {
+  let result = document.getElementById("result");
+  result.innerHTML = (ans === 'b') ? "Correct ✅" : "Wrong ❌";
+}
+
+function toggleDark() {
+  document.body.classList.toggle("dark");
+}
+
+function searchContent(value) {
+  let cards = document.querySelectorAll(".card");
+  cards.forEach(card => {
+    if(card.innerText.toLowerCase().includes(value.toLowerCase())) {
+      card.style.display = "block";
+    } else {
+      card.style.display = "none";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
